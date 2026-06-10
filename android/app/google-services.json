@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1010162349865",
+    "project_id": "eliezer-maize-millers",
+    "storage_bucket": "eliezer-maize-millers.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1010162349865:android:eab4d3eac938d7984ae938",
+        "android_client_info": {
+          "package_name": "com.eliezer_maize_millers"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1010162349865-94u8jncioeqpo4hpuqt41j78ej8hd1hq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJkjx4y-1rpqlQ-kMNs54weAQrPwsx8lU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1010162349865-94u8jncioeqpo4hpuqt41j78ej8hd1hq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

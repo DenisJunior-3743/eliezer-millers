@@ -1,0 +1,245 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ════════════════════════════════════════
+    // HELPER FUNCTIONS
+    //
+    // NOTE: This app uses Firebase anonymous auth as a transport-layer
+    // credential (all users share the same anonymous session per device).
+    // User doc IDs are custom UUIDs — NOT the Firebase anonymous UID — so
+    // role-based lookups via request.auth.uid are not possible in rules.
+    // Role/permission enforcement is handled in the Flutter/Dart layer.
+    // These rules enforce: "you must have a valid Firebase session to
+    // touch any data", plus structural validation on critical collections.
+    // ════════════════════════════════════════
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // ════════════════════════════════════════
+    // USERS
+    // ════════════════════════════════════════
+
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'first_name', 'last_name', 'phone', 'role', 'is_active', 'created_at']);
+
+      allow update: if isAuthenticated();
+
+      allow delete: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // OUTLETS
+    // ════════════════════════════════════════
+
+    match /outlets/{outletId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // PRODUCTS
+    // ════════════════════════════════════════
+
+    match /products/{productId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // PRODUCT VARIANTS
+    // ════════════════════════════════════════
+
+    match /product_variants/{variantId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // INVENTORY MOVEMENTS  — IMMUTABLE LEDGER
+    // ════════════════════════════════════════
+
+    match /inventory_movements/{movementId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields([
+          'id', 'product_variant_id', 'location_type',
+          'movement_type', 'quantity', 'created_by', 'created_at'
+        ])
+        && request.resource.data.quantity != 0;
+
+      // IMMUTABLE — no updates or deletes ever
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ════════════════════════════════════════
+    // RAW MATERIAL STOCK
+    // ════════════════════════════════════════
+
+    match /raw_material_stock/{stockId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // PRODUCTION BATCHES
+    // ════════════════════════════════════════
+
+    match /production_batches/{batchId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // Production batch items sub-documents
+    match /production_batch_items/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // SUPPLIES
+    // ════════════════════════════════════════
+
+    match /supplies/{supplyId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // Supply items
+    match /supply_items/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // CUSTOMERS
+    // ════════════════════════════════════════
+
+    match /customers/{customerId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'name', 'created_at']);
+
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // SALES
+    // ════════════════════════════════════════
+
+    match /sales/{saleId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields([
+          'id', 'location_type', 'sale_type',
+          'total_amount', 'amount_paid', 'balance',
+          'is_credit', 'served_by', 'created_at'
+        ])
+        && request.resource.data.total_amount >= 0
+        && request.resource.data.amount_paid >= 0;
+
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+
+    // Sale items
+    match /sale_items/{itemId} {
+      allow read: if isAuthenticated();
+      allow write: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // CREDIT ACCOUNTS
+    // ════════════════════════════════════════
+
+    match /credit_accounts/{accountId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'customer_id', 'total_credit', 'total_paid', 'balance', 'created_at']);
+
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // CREDIT PAYMENTS
+    // ════════════════════════════════════════
+
+    match /credit_payments/{paymentId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'credit_account_id', 'amount', 'recorded_by', 'created_at'])
+        && request.resource.data.amount > 0;
+
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // GRANTS
+    // ════════════════════════════════════════
+
+    match /grants/{grantId} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'product_variant_id', 'quantity', 'location_type', 'granted_by', 'created_at'])
+        && request.resource.data.quantity > 0;
+
+      allow update: if isAuthenticated();
+      allow delete: if isAuthenticated();
+    }
+
+    // ════════════════════════════════════════
+    // AUDIT LOGS  — IMMUTABLE
+    // ════════════════════════════════════════
+
+    match /audit_logs/{logId} {
+      allow read: if isAuthenticated();
+
+      // Any authenticated session can create audit log entries (system-driven)
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'user_id', 'action', 'module', 'description', 'created_at']);
+
+      // Audit logs are fully immutable
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // ════════════════════════════════════════
+    // NOTIFICATIONS (server-side only)
+    // ════════════════════════════════════════
+
+    match /notifications/{notifId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && hasRequiredFields(['id', 'title', 'body', 'type', 'target_topic', 'created_at']);
+      allow update: if isAuthenticated();
+      allow delete: if false;
+    }
+
+    // ════════════════════════════════════════
+    // DENY ALL ELSE
+    // ════════════════════════════════════════
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

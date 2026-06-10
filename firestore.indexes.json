@@ -1,0 +1,302 @@
+{
+  "indexes": [
+
+    // ── inventory_movements ──────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "inventory_movements",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "product_variant_id", "order": "ASCENDING" },
+        { "fieldPath": "location_type",       "order": "ASCENDING" },
+        { "fieldPath": "location_id",         "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "inventory_movements",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "location_type", "order": "ASCENDING" },
+        { "fieldPath": "location_id",   "order": "ASCENDING" },
+        { "fieldPath": "created_at",    "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "inventory_movements",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "product_variant_id", "order": "ASCENDING" },
+        { "fieldPath": "movement_type",      "order": "ASCENDING" },
+        { "fieldPath": "created_at",         "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "inventory_movements",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_synced",  "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "ASCENDING" }
+      ]
+    },
+
+    // ── sales ────────────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "sales",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "location_type", "order": "ASCENDING" },
+        { "fieldPath": "location_id",   "order": "ASCENDING" },
+        { "fieldPath": "created_at",    "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "sales",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "location_type", "order": "ASCENDING" },
+        { "fieldPath": "created_at",    "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "sales",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "served_by",  "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "sales",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "is_credit",  "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "sales",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "created_at",    "order": "ASCENDING" },
+        { "fieldPath": "total_amount",  "order": "DESCENDING" }
+      ]
+    },
+
+    // ── sale_items ───────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "sale_items",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "sale_id",            "order": "ASCENDING" },
+        { "fieldPath": "product_variant_id", "order": "ASCENDING" }
+      ]
+    },
+
+    // ── supplies ─────────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "supplies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "outlet_id",  "order": "ASCENDING" },
+        { "fieldPath": "status",     "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "supplies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status",     "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "supplies",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "dispatched_by", "order": "ASCENDING" },
+        { "fieldPath": "created_at",    "order": "DESCENDING" }
+      ]
+    },
+
+    // ── supply_items ─────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "supply_items",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "supply_id",          "order": "ASCENDING" },
+        { "fieldPath": "product_variant_id", "order": "ASCENDING" }
+      ]
+    },
+
+    // ── raw_material_stock ───────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "raw_material_stock",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "raw_material_stock",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recorded_by", "order": "ASCENDING" },
+        { "fieldPath": "created_at",  "order": "DESCENDING" }
+      ]
+    },
+
+    // ── production_batches ───────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "production_batches",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "production_batches",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recorded_by", "order": "ASCENDING" },
+        { "fieldPath": "created_at",  "order": "DESCENDING" }
+      ]
+    },
+
+    // ── production_batch_items ───────────────────────────────────────────────
+
+    {
+      "collectionGroup": "production_batch_items",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "batch_id",           "order": "ASCENDING" },
+        { "fieldPath": "product_variant_id", "order": "ASCENDING" }
+      ]
+    },
+
+    // ── customers ────────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "customers",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "outlet_id", "order": "ASCENDING" },
+        { "fieldPath": "name",      "order": "ASCENDING" }
+      ]
+    },
+
+    // ── credit_accounts ──────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "credit_accounts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "customer_id", "order": "ASCENDING" },
+        { "fieldPath": "balance",     "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "credit_accounts",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "balance",          "order": "DESCENDING" },
+        { "fieldPath": "last_payment_at",  "order": "DESCENDING" }
+      ]
+    },
+
+    // ── credit_payments ──────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "credit_payments",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "credit_account_id", "order": "ASCENDING" },
+        { "fieldPath": "created_at",        "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "credit_payments",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "recorded_by", "order": "ASCENDING" },
+        { "fieldPath": "created_at",  "order": "DESCENDING" }
+      ]
+    },
+
+    // ── grants ───────────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "grants",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "location_type", "order": "ASCENDING" },
+        { "fieldPath": "location_id",   "order": "ASCENDING" },
+        { "fieldPath": "created_at",    "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "grants",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "granted_by", "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+
+    // ── audit_logs ───────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "audit_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "user_id",    "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "audit_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "module",     "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "audit_logs",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "action",     "order": "ASCENDING" },
+        { "fieldPath": "created_at", "order": "DESCENDING" }
+      ]
+    },
+
+    // ── users ────────────────────────────────────────────────────────────────
+
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "outlet_id",  "order": "ASCENDING" },
+        { "fieldPath": "is_active",  "order": "ASCENDING" },
+        { "fieldPath": "first_name", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "role",       "order": "ASCENDING" },
+        { "fieldPath": "is_active",  "order": "ASCENDING" },
+        { "fieldPath": "first_name", "order": "ASCENDING" }
+      ]
+    }
+
+  ],
+  "fieldOverrides": []
+}
